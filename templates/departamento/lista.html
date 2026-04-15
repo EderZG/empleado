@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Lista departamentos
+{% endblock title %}
+
+{% block content %}
+    {% include "includes/header.html" %}
+    <div class="grid-container">
+        <div>
+            <h1 class="cell">Lista Departamentos</h1>
+            <div class="cell">
+                <table>
+                    <tbody>
+                        {% for departamentos in departamentos %}
+                        <tr>
+                            <td>{{departamentos.name}}</td>
+                            <td>{{departamentos.short_name}}</td>
+                            <td>
+                                <a class="button warning" href="{% url 'persona_app:empleados_area' departamentos.short_name %}">Ver Empleados</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                            
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock content %}
+    
+    
